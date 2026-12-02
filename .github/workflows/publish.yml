@@ -17,7 +17,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/create-github-app-token@v3
@@ -28,13 +28,13 @@ jobs:
           owner: ${{ github.repository_owner }}
           repositories: william-pease-poetry-private
           permission-contents: read
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           repository: ${{ github.repository_owner }}/william-pease-poetry-private
           token: ${{ steps.reader-token.outputs.token }}
           path: private-source
           persist-credentials: false
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         id: pages
       - name: Build current poem only
         env:
@@ -42,9 +42,9 @@ jobs:
         run: python3 build.py --source private-source --output site --site-url "$SITE_URL"
       - name: Remove private checkout before artifact upload
         run: rm -rf -- private-source
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
           retention-days: 1
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment
