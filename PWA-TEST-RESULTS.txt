@@ -1,0 +1,1 @@
+52 weekly builds passed file count, single artwork and installation markup checks. JavaScript syntax checked on final build. Live browser and device tests pending.

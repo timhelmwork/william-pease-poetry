@@ -1,0 +1,1 @@
+PASS: 52 contiguous Monday weeks; 25 unique poems; 104 start/end builds each emitted exactly three files; two out-of-range dates refused. Live GitHub workflow, token authentication, deployment, and device tests NOT performed.

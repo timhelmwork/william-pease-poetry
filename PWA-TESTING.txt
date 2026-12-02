@@ -1,0 +1,5 @@
+PHASE 3.6 — Installation and offline access
+Serve a generated site over HTTPS (or localhost for development). File:// is not sufficient.
+Android Chrome: install via menu or in-app install control if available. iOS Safari: Share > Add to Home Screen. Desktop Chrome/Edge: browser install control or Windows .url shortcut. The shortcut uses default browser icon unless manually changed.
+Open online and wait for offline reading ready; then disconnect network and reopen. Verify full poem and image. Reconnect, deploy next week, reopen online and verify new poem. Close/reopen after update and test offline again. Old material may remain in reader copies.
+No live GitHub or physical device testing performed.

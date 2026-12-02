@@ -1,0 +1,4 @@
+Phase 3.8 — local verification
+PASS: 52/52 weekly builds; verse text unchanged from source previews; one poem image per build; one H1; image alt attributes; privacy notice; new CSS and JS included in service worker cache list.
+PASS: reading.js syntax (Node).
+PENDING: interactive browser checks, keyboard focus, text enlargement/reset persistence, small viewport overflow, screen-reader behavior, contrast audit, installation and offline behavior. Chromium navigation to localhost and local file was blocked by environment policy; no interactive pass is claimed.

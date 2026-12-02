@@ -1,0 +1,1 @@
+52/52 weekly builds passed; one artwork per build; sharing buttons, canonical URL, metadata and offline asset list checked. share.js syntax passed Node check. Live browser and social preview tests pending.
