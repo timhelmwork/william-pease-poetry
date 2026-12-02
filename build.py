@@ -4,10 +4,10 @@ from zoneinfo import ZoneInfo
 import argparse,json,re,shutil,html,hashlib
 
 def build(source,output,day,site_url=None):
-    weeks=json.loads((source/'calendar.json').read_text(encoding='utf-8'))['weeks']
-    matches=[w for w in weeks if date.fromisoformat(w['start'])<=day<=date.fromisoformat(w['end'])]
-    if len(matches)!=1: raise SystemExit('No active publication week. Existing deployment remains unchanged.')
-    w=matches[0]; slug=w['poem_id']
+    import importlib.util
+    spec=importlib.util.spec_from_file_location("private_calendar",source/"weekly_calendar.py")
+    module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    w=module.select_week(source,day); slug=w['poem_id']
     if not re.fullmatch(r'[a-z0-9-]+',slug): raise ValueError('Invalid poem identifier')
     src=source/'private-previews'/slug
     text=(src/'index.html').read_text(encoding='utf-8')

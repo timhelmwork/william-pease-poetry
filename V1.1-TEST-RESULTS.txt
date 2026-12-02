@@ -1,0 +1,1 @@
+522 weekly builds passed; 3654 daily selections; all 25 poems represented; approved first 52 weeks unchanged; 13 files and exactly one matching WebP per build; all seasonal dates checked 2028–2035 and no seasonal collisions over 400 years. Post-Christmas publication may start in January. Live GitHub authentication and deployment not tested.
