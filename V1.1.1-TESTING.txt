@@ -1,0 +1,4 @@
+VERSION 1.1.1 — PUBLIC UPDATE ONLY
+Copy build.py, pwa and prelaunch into existing PUBLIC clone, replacing matching files. Do not replace .git or delete existing PWA files. Commit and push. No private repository change.
+Before Dec 7 2026 (Eastern), any execution deploys a labeled, noindex sample page with neutral artwork. Starting Dec 7, normal publication resumes automatically. Run private scheduler manually to test both Apps. Check both workflow runs; only current website output is uploaded. Test public website, installation and offline behavior. Test page is publicly accessible despite noindex.
+Local verification: six dates including prelaunch, launch boundary and later years; 13 files per output; no Pearl text/artwork in sample; JS syntax checked. Live authentication, deployment and token-format compatibility still unverified.

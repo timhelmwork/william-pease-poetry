@@ -7,9 +7,20 @@ def build(source,output,day,site_url=None):
     import importlib.util
     spec=importlib.util.spec_from_file_location("private_calendar",source/"weekly_calendar.py")
     module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-    w=module.select_week(source,day); slug=w['poem_id']
+    calendar=json.loads((source/'calendar.json').read_text(encoding='utf-8'))
+    prelaunch=day<date.fromisoformat(calendar['start'])
+    if prelaunch:
+        # Verify the authenticated checkout is usable, without publishing its contents.
+        first=module.select_week(source,date.fromisoformat(calendar['start']))
+        first_dir=source/'private-previews'/first['poem_id']
+        for required in (source/'master-poems.json',first_dir/'index.html',first_dir/(first['poem_id']+'.webp')):
+            if not required.is_file(): raise FileNotFoundError('Private source incomplete')
+        w={'start':calendar['start'],'end':calendar['start'],'poem_id':'prelaunch'}
+    else:
+        w=module.select_week(source,day)
+    slug=w['poem_id']
     if not re.fullmatch(r'[a-z0-9-]+',slug): raise ValueError('Invalid poem identifier')
-    src=source/'private-previews'/slug
+    src=Path(__file__).resolve().parent/'prelaunch' if prelaunch else source/'private-previews'/slug
     text=(src/'index.html').read_text(encoding='utf-8')
     def replace(pattern,value):
         nonlocal text
@@ -50,6 +61,13 @@ def build(source,output,day,site_url=None):
     text=text.replace('<p>This website requires no registration and includes no analytics or tracking scripts. External links are governed by their providers’ privacy policies.</p>','<p>No account, subscription or personal information is required. This website does not include analytics, advertising or tracking scripts.</p><p>Your reading text size is stored only in this browser on your device. The optional offline feature stores website files and the most recently downloaded weekly poem on your device. Use Reset in Reading text size to clear that preference; use your browser’s site-data settings to remove cached files.</p><p>GitHub Pages hosts this website and may process technical information, including IP addresses, under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">privacy statement</a>.</p><p>Amazon, Facebook and any sharing destination are external services with their own privacy practices. Copying or sharing is initiated by you.</p>')
     text=text.replace('<p>Poetry by William Pease · Published with author permission</p>','<p>Poetry © William Pease. Published with author permission.</p><p>Original AI-generated illustrations created for this project.</p>')
     text=text.replace('</body>','<script src="reading.js" defer></script></body>')
+    if prelaunch:
+        text=text.replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,nofollow">')
+        text=text.replace('<body>','<body data-prelaunch="true">')
+        text=text.replace('<p class="date">'+html.escape(label)+'</p>','<p class="date">Official launch: December 7, 2026</p>')
+        text=text.replace('Read Website Preview by William Pease. A new original poem every Monday. Always free.','Temporary website test. First featured poem December 7, 2026.')
+        text=text.replace('Poetry © William Pease. Published with author permission.','Website test only. No original poem is published on this page.')
+        text=text.replace('Original AI-generated illustrations created for this project.','Decorative placeholder for testing.')
     if output.exists(): raise SystemExit('Output must not already exist; choose an empty new path.')
     for name in ('author.jpg',slug+'.webp'):
         if not (src/name).is_file(): raise FileNotFoundError('Required image missing')
