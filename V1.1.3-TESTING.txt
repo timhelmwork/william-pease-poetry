@@ -1,0 +1,5 @@
+Version 1.1.3 — Footer and custom domain update
+Public repository only. Merge files, preserve .git and all existing files.
+Changes: centered wrapping footer links; accessible expandable privacy text; canonical domain https://poetrybypease.com/; sharing strips query and fragment; desktop shortcut uses canonical URL. Relative PWA manifest and service worker paths retained for root-domain installation; existing installs on old origin may require reinstall.
+Local checks passed: pre-launch December 3 and launch December 7 builds, canonical URL, footer link order, privacy text retained, robots policy, 13 output files, cache asset references, manifest scope, JavaScript syntax, workflow YAML parsing and domain variable. No private source content included in this update ZIP.
+Live deployment, browser rendering, clipboard, installation and offline behavior require testing. No private repository or authentication changes.

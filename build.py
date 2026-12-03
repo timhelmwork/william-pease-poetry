@@ -68,6 +68,12 @@ def build(source,output,day,site_url=None):
         text=text.replace('Read Website Preview by William Pease. A new original poem every Monday. Always free.','Temporary website test. First featured poem December 7, 2026.')
         text=text.replace('Poetry © William Pease. Published with author permission.','Website test only. No original poem is published on this page.')
         text=text.replace('Original AI-generated illustrations created for this project.','Decorative placeholder for testing.')
+    # Shared footer for every publication; privacy remains accessible without JavaScript.
+    replace(r'<footer><details id="privacy"[^>]*><summary[^>]*>Privacy</summary>(.*?)</details>(<p><a href="https://www.amazon.com/.*?</p>)(.*?)</footer>',
+        re.sub(r'<footer><details id="privacy"[^>]*><summary[^>]*>Privacy</summary>(.*?)</details><p>(<a href="https://www.amazon.com/.*?</a> · <a href="https://www.facebook.com/.*?</a>)</p>(.*?)</footer>',
+        lambda m: '<footer><div class="footer-links" aria-label="Footer links"><a href="#privacy">Privacy</a><span aria-hidden="true">·</span>'+m[2].replace(' · ', '<span aria-hidden="true">·</span>')+'</div><section id="privacy" aria-label="Privacy information" tabindex="-1">'+m[1]+'</section><div class="footer-notes">'+m[3]+'</div></footer>',
+        re.search(r'<footer>.*?</footer>',text,re.S).group(0),flags=re.S))
+    if '<div class="footer-links"' not in text: raise ValueError('Footer conversion failed')
     if output.exists(): raise SystemExit('Output must not already exist; choose an empty new path.')
     for name in ('author.jpg',slug+'.webp'):
         if not (src/name).is_file(): raise FileNotFoundError('Required image missing')

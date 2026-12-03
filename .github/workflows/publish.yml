@@ -38,7 +38,7 @@ jobs:
         id: pages
       - name: Build current poem only
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          SITE_URL: https://poetrybypease.com/
         run: python3 build.py --source private-source --output site --site-url "$SITE_URL"
       - name: Remove private checkout before artifact upload
         run: rm -rf -- private-source

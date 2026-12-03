@@ -2,7 +2,7 @@
 'use strict';
 const status=document.getElementById('status');
 const title=()=>document.getElementById('poem-title').textContent;
-const url=()=>{const canonical=document.querySelector('link[rel="canonical"]');return canonical?.href||(location.protocol==='file:'?'':location.origin+location.pathname.replace(/index\.html$/,''));};
+const url=()=>{const canonical=document.querySelector('link[rel="canonical"]');const clean=new URL(canonical?.href||'https://poetrybypease.com/');clean.search='';clean.hash='';return clean.href;};
 const invitation=()=>`Enjoy a new original poem by William Pease every Monday. Always free.${url()?'\n\n'+url():''}`;
 const prelaunch=document.body.dataset.prelaunch==='true';
 const full=()=>`${title()} — ${prelaunch?'Sample text (not by William Pease)':'William Pease'}\n\n${document.querySelector('.verses').textContent.trim()}${url()?'\n\n'+url():''}`;
