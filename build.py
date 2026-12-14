@@ -39,15 +39,15 @@ def build(source,output,day,site_url=None):
     text=text.replace('</body>', '<script src="install.js" defer></script></body>')
     # Publish stable homepage metadata, never future content.
     title=html.unescape(re.search(r'<h2 id="poem-title">(.*?)</h2>',text,re.S).group(1))
-    description=f'Read {title} by William Pease. A new original poem every Monday. Always free.'
+    description='Discover a new featured poem every Monday. Words of faith, life, honor and remembrance. Always free.'
     def meta(name,value): return f'<meta property="{name}" content="{html.escape(value,quote=True)}">'
-    tags='<meta name="description" content="'+html.escape(description,quote=True)+'">'+meta('og:type','website')+meta('og:title',title+' — Poetry by William Pease')+meta('og:description',description)+meta('og:site_name','Poetry by William Pease')
+    tags='<meta name="description" content="'+html.escape(description,quote=True)+'">'+meta('og:type','website')+meta('og:title','Poetry by William Pease')+meta('og:description',description)+meta('og:site_name','Poetry by William Pease')
     if site_url:
         from urllib.parse import urlsplit
         u=urlsplit(site_url)
         if u.scheme!='https' or not u.netloc or u.query or u.fragment: raise ValueError('Use a valid HTTPS site URL')
         home=site_url.rstrip('/')+'/'
-        tags+=f'<link rel="canonical" href="{html.escape(home,quote=True)}">'+meta('og:url',home)+meta('og:image',home+slug+'.webp')
+        tags+=f'<link rel="canonical" href="{html.escape(home,quote=True)}">'+meta('og:url',home)+meta('og:image',home+'social-preview.jpg')+meta('og:image:type','image/jpeg')+meta('og:image:width','1200')+meta('og:image:height','630')+meta('og:image:alt','Poetry by William Pease. A new poem every Monday. Always free.')
     text=text.replace('</head>',tags+'</head>')
     replace(r'<script>const share=.*?</script>','<script src="share.js" defer></script>')
     text=text.replace('<div id="status"','<button class="secondary" id="invite">Invite a Friend</button><div id="status"',1)
@@ -81,12 +81,16 @@ def build(source,output,day,site_url=None):
     (output/'index.html').write_text(text,encoding='utf-8')
     for name in ('author.jpg',slug+'.webp'): shutil.copyfile(src/name,output/name)
     assets=Path(__file__).resolve().parent/'pwa'
-    for name in ('manifest.webmanifest','install.js','share.js','reading.js','accessibility.css','icon-192.png','icon-512.png','icon-180.png','icon.ico'): shutil.copyfile(assets/name,output/name)
-    files=['index.html','author.jpg',slug+'.webp','manifest.webmanifest','install.js','share.js','reading.js','accessibility.css','icon-192.png','icon-512.png','icon-180.png','icon.ico']
-    version=hashlib.sha256(b''.join((output/name).read_bytes() for name in files)).hexdigest()[:16]
+    for name in ('manifest.webmanifest','install.js','share.js','reading.js','accessibility.css','icon-192.png','icon-512.png','icon-180.png','icon.ico','social-preview.jpg'): shutil.copyfile(assets/name,output/name)
+    files=['index.html','author.jpg',slug+'.webp','manifest.webmanifest','install.js','share.js','reading.js','accessibility.css','icon-192.png','icon-512.png','icon-180.png','icon.ico','social-preview.jpg']
+    version=hashlib.sha256(b''.join((output/name).read_bytes() for name in files)+(assets/'sw-template.js').read_bytes()).hexdigest()[:16]
+    text=text.replace('</head>',f'<meta name="pease-release" content="{version}"></head>')
+    (output/'index.html').write_text(text,encoding='utf-8')
+    (output/'release.json').write_text(json.dumps({'version':version,'week':start.isoformat()}),encoding='utf-8')
+    files.append('release.json')
     sw=(assets/'sw-template.js').read_text().replace('__VERSION__',version).replace('__FILES__',json.dumps(files))
     (output/'sw.js').write_text(sw)
-    print('Current publication built successfully (13 files).')
+    print(f'Current publication built successfully ({len(files)+1} files; release {version}).')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(); p.add_argument('--source',type=Path,required=True); p.add_argument('--output',type=Path,required=True); p.add_argument('--test-date',type=date.fromisoformat)

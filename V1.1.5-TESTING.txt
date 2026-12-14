@@ -1,0 +1,25 @@
+POETRY BY WILLIAM PEASE | PUBLIC UPDATE 1.1.5 | 2026-12-14
+Copy build.py and the pwa folder into the existing PUBLIC repository root.
+Replace existing files when prompted. Do not replace the whole repository or
+copy to the private repository. This package adds pwa/social-preview.jpg.
+Commit only build.py, pwa/install.js, pwa/sw-template.js,
+pwa/social-preview.jpg and this optional test note. Push main and run the
+private scheduler once; verify public deployment success and current poem.
+Keep the existing application installed. Test on a previously used browser
+and installed app; do not clear caches before testing. Test another device,
+returning to the app, offline text and artwork, then reconnect. Check the
+next Monday rollover without manual intervention. Facebook Sharing Debugger:
+Scrape Again once after deployment; confirm generic title and stable graphic.
+No weekly Facebook refresh should be needed for the generic preview.
+
+Local validation: builds for 2026-12-03, 07, 14, 21 and 2031-12-07 succeeded.
+All 15 expected output files, release metadata, stable sharing metadata and
+identical sharing image verified across those dates. Node syntax checks passed.
+Mocked service worker events passed for online navigation, offline page and
+image, next-week navigation, cache replacement and mismatched release refusal.
+Actual Chromium test blocked by environment (ERR_BLOCKED_BY_ADMINISTRATOR).
+Live browser migration, offline and Facebook checks remain outstanding.
+No guarantee against hosting/CDN delays or future browser/platform changes.
+Rollback: revert the update commit in PUBLIC repository, push, trigger private
+scheduler and verify deployment. Old browser caches may need time to migrate.
+No credentials or unpublished poems included. Scheduler unchanged.
